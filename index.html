@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datenkompetenz in Unternehmen – Interaktiver OnePager</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-dark: #1e293b;
+            --border-dark: #334155;
+            --text-dark: #f8fafc;
+            --muted-dark: #94a3b8;
+
+            --bg-light: #f8fafc;
+            --card-light: #ffffff;
+            --border-light: #e2e8f0;
+            --text-light: #0f172a;
+            --muted-light: #475569;
+
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --accent-soft: rgba(59, 130, 246, 0.15);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+
+            --sidebar-width: 270px;
+            --transition-speed: 0.35s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+        }
+
+        /* Theme States */
+        body.theme-dark {
+            background-color: var(--bg-dark);
+            color: var(--text-dark);
+        }
+
+        body.theme-light {
+            background-color: var(--bg-light);
+            color: var(--text-light);
+        }
+
+        /* Sidebar Navigation */
+        aside.sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            padding: 1.75rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid;
+            transition: border-color var(--transition-speed) ease, background-color var(--transition-speed) ease;
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        body.theme-dark aside.sidebar {
+            background-color: #0b1120;
+            border-color: var(--border-dark);
+        }
+
+        body.theme-light aside.sidebar {
+            background-color: #f1f5f9;
+            border-color: var(--border-light);
+        }
+
+        .brand {
+            margin-bottom: 1.5rem;
+        }
+
+        .brand-tag {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.35rem;
+        }
+
+        .brand h1 {
+            font-size: 1.15rem;
+            line-height: 1.3;
+            font-weight: 700;
+        }
+
+        nav.nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            flex: 1;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            width: 100%;
+            text-align: left;
+            padding: 0.75rem 0.9rem;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            background: transparent;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        body.theme-dark .nav-btn {
+            color: var(--muted-dark);
+        }
+
+        body.theme-light .nav-btn {
+            color: var(--muted-light);
+        }
+
+        body.theme-dark .nav-btn:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-dark);
+        }
+
+        body.theme-light .nav-btn:hover {
+            background-color: rgba(0, 0, 0, 0.04);
+            color: var(--text-light);
+        }
+
+        .nav-btn.active {
+            background-color: var(--accent) !important;
+            color: #ffffff !important;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .nav-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: rgba(148, 163, 184, 0.2);
+            flex-shrink: 0;
+        }
+
+        .nav-btn.active .nav-num {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+
+        .sidebar-footer {
+            font-size: 0.78rem;
+            line-height: 1.4;
+            padding-top: 1rem;
+            border-top: 1px solid;
+        }
+
+        body.theme-dark .sidebar-footer {
+            color: var(--muted-dark);
+            border-color: var(--border-dark);
+        }
+
+        body.theme-light .sidebar-footer {
+            color: var(--muted-light);
+            border-color: var(--border-light);
+        }
+
+        .kbd-hint {
+            display: inline-block;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-family: monospace;
+            border: 1px solid currentColor;
+            opacity: 0.8;
+        }
+
+        /* Main Viewport */
+        main.viewport {
+            flex: 1;
+            height: 100vh;
+            padding: 2rem 2.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        section.slide {
+            display: none;
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            height: 100%;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        section.slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Typography & Header */
+        .section-eyebrow {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            margin-bottom: 0.4rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            line-height: 1.45;
+            max-width: 780px;
+            margin-bottom: 1.5rem;
+        }
+
+        body.theme-dark .section-subtitle {
+            color: var(--muted-dark);
+        }
+
+        body.theme-light .section-subtitle {
+            color: var(--muted-light);
+        }
+
+        /* Cards & Grids */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.15rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .card {
+            border-radius: 14px;
+            padding: 1.35rem;
+            border: 1px solid;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        body.theme-dark .card {
+            background-color: var(--card-dark);
+            border-color: var(--border-dark);
+        }
+
+        body.theme-light .card {
+            background-color: var(--card-light);
+            border-color: var(--border-light);
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+        }
+
+        .card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card p, .card li {
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+
+        body.theme-dark .card p, body.theme-dark .card li {
+            color: var(--muted-dark);
+        }
+
+        body.theme-light .card p, body.theme-light .card li {
+            color: var(--muted-light);
+        }
+
+        .card ul {
+            padding-left: 1.15rem;
+            margin-top: 0.4rem;
+        }
+
+        .card li {
+            margin-bottom: 0.3rem;
+        }
+
+        /* Section 1 Specifics */
+        .hero-stat-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.15rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .stat-box {
+            padding: 1.25rem;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(30, 41, 59, 0.9));
+            border: 1px solid rgba(59, 130, 246, 0.35);
+        }
+
+        .stat-num {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: #60a5fa;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.86rem;
+            color: var(--text-dark);
+            line-height: 1.35;
+        }
+
+        .quote-banner {
+            padding: 1.1rem 1.4rem;
+            border-left: 4px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            background: rgba(59, 130, 246, 0.08);
+            font-size: 0.95rem;
+            line-height: 1.45;
+        }
+
+        /* Section 2 Specifics */
+        .pillar-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .role-bar {
+            margin-top: 1.1rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .role-pill {
+            padding: 0.9rem 1.1rem;
+            border-radius: 12px;
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+        }
+
+        .role-pill strong {
+            display: block;
+            font-size: 0.9rem;
+            color: #1e3a8a;
+            margin-bottom: 0.2rem;
+        }
+
+        .role-pill span {
+            font-size: 0.83rem;
+            color: #334155;
+            line-height: 1.35;
+            display: block;
+        }
+
+        /* Section 4: Interactive Pipeline */
+        .pipeline-wrapper {
+            background: var(--card-light);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        }
+
+        .pipeline-track {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.85rem;
+            margin-bottom: 1.5rem;
+            padding-top: 0.5rem;
+        }
+
+        .pipeline-line {
+            position: absolute;
+            top: 34px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: #e2e8f0;
+            z-index: 1;
+            border-radius: 4px;
+        }
+
+        .pipeline-packet {
+            position: absolute;
+            top: 28px;
+            left: 10%;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.25);
+            z-index: 3;
+            transform: translateX(-50%);
+            opacity: 0;
+        }
+
+        .pipe-node {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .pipe-icon {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 0.55rem;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1rem;
+            color: #475569;
+            transition: all 0.3s ease;
+        }
+
+        .pipe-node.active .pipe-icon {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: #ffffff;
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
+        }
+
+        .pipe-node.done .pipe-icon {
+            border-color: var(--success);
+            background: #ecfdf5;
+            color: var(--success);
+        }
+
+        .pipe-title {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 0.15rem;
+        }
+
+        .pipe-sub {
+            font-size: 0.76rem;
+            color: var(--muted-light);
+        }
+
+        .pipeline-monitor {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.15rem 1.35rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .monitor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-bottom: 0.85rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .controls-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 0.55rem 1.1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.86rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+            border: none;
+            padding: 0.55rem 0.95rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.86rem;
+            cursor: pointer;
+        }
+
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--muted-light);
+            background: #ffffff;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .speed-control input[type="range"] {
+            width: 110px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .monitor-body {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        .monitor-step-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+        }
+
+        .monitor-step-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.45;
+        }
+
+        .monitor-pitfall {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            font-size: 0.83rem;
+            color: #92400e;
+            line-height: 1.4;
+        }
+
+        /* Section 5: Two Interactive Demos */
+        .demo-card {
+            background: var(--card-dark);
+            border: 1px solid var(--border-dark);
+            border-radius: 14px;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .demo-header {
+            margin-bottom: 0.75rem;
+        }
+
+        .demo-header h3 {
+            font-size: 1.02rem;
+            color: #f8fafc;
+            margin-bottom: 0.25rem;
+        }
+
+        .demo-header p {
+            font-size: 0.83rem;
+            color: var(--muted-dark);
+            line-height: 1.35;
+        }
+
+        .demo-canvas-box {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .demo-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .toggle-btn {
+            background: #334155;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .toggle-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .demo-insight {
+            font-size: 0.82rem;
+            line-height: 1.35;
+            padding: 0.6rem 0.8rem;
+            border-radius: 8px;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #e2e8f0;
+            margin-top: 0.65rem;
+        }
+
+        .metric-mini-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            margin-top: 0.6rem;
+            text-align: center;
+        }
+
+        .metric-mini {
+            background: #1e293b;
+            padding: 0.45rem;
+            border-radius: 8px;
+            border: 1px solid #334155;
+        }
+
+        .metric-mini strong {
+            display: block;
+            font-size: 0.95rem;
+            color: #60a5fa;
+        }
+
+        .metric-mini span {
+            font-size: 0.7rem;
+            color: var(--muted-dark);
+        }
+
+        /* Section 6: Impact & Quiz */
+        .compact-usecases {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.9rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .usecase-mini {
+            background: var(--card-light);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 0.9rem 1rem;
+        }
+
+        .usecase-mini h4 {
+            font-size: 0.92rem;
+            color: var(--text-light);
+            margin-bottom: 0.25rem;
+        }
+
+        .usecase-mini p {
+            font-size: 0.82rem;
+            color: var(--muted-light);
+            line-height: 1.35;
+        }
+
+        .quiz-container {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 1.15rem 1.35rem;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.85rem;
+        }
+
+        .quiz-header h3 {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.15rem;
+        }
+
+        .quiz-q-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.9rem;
+        }
+
+        .quiz-q-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 0.6rem;
+            line-height: 1.35;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .quiz-opt {
+            text-align: left;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            font-size: 0.82rem;
+            color: #1e293b;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-opt:hover:not(:disabled) {
+            border-color: var(--accent);
+            background: #eff6ff;
+        }
+
+        .quiz-opt.correct {
+            background: #dcfce7 !important;
+            border-color: #16a34a !important;
+            color: #14532d !important;
+            font-weight: 600;
+        }
+
+        .quiz-opt.wrong {
+            background: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d !important;
+        }
+
+        .quiz-feedback {
+            margin-top: 0.55rem;
+            font-size: 0.8rem;
+            line-height: 1.35;
+            min-height: 2.2em;
+            font-weight: 500;
+        }
+
+        /* Responsive fallback for smaller viewports */
+        @media (max-width: 980px) {
+            body {
+                flex-direction: column;
+                overflow-y: auto;
+                height: auto;
+            }
+            aside.sidebar {
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                align-items: center;
+                padding: 0.75rem 1rem;
+                overflow-x: auto;
+            }
+            .brand, .sidebar-footer {
+                display: none;
+            }
+            nav.nav-menu {
+                flex-direction: row;
+            }
+            main.viewport {
+                height: auto;
+                min-height: calc(100vh - 64px);
+                padding: 1.5rem;
+            }
+            .grid-2, .grid-3, .grid-4, .hero-stat-row, .role-bar, .quiz-grid, .compact-usecases, .monitor-body {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="theme-dark">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div>
+            <div class="brand">
+                <span class="brand-tag">Präsentation & Hausarbeit</span>
+                <h1>Datenkompetenz in Unternehmen</h1>
+            </div>
+            <nav class="nav-menu" aria-label="Kapitelnavigation">
+                <button class="nav-btn active" data-target="sec-1" data-theme="dark">
+                    <span class="nav-num">1</span>
+                    <span>Relevanz & Kultur</span>
+                </button>
+                <button class="nav-btn" data-target="sec-2" data-theme="light">
+                    <span class="nav-num">2</span>
+                    <span>Kompetenzen & Rollen</span>
+                </button>
+                <button class="nav-btn" data-target="sec-3" data-theme="dark">
+                    <span class="nav-num">3</span>
+                    <span>Datenbasis & Governance</span>
+                </button>
+                <button class="nav-btn" data-target="sec-4" data-theme="light">
+                    <span class="nav-num">4</span>
+                    <span>Entscheidungs-Pipeline</span>
+                </button>
+                <button class="nav-btn" data-target="sec-5" data-theme="dark">
+                    <span class="nav-num">5</span>
+                    <span>Praxis-Demos & Fallstricke</span>
+                </button>
+                <button class="nav-btn" data-target="sec-6" data-theme="light">
+                    <span class="nav-num">6</span>
+                    <span>Nutzen, Grenzen & Quiz</span>
+                </button>
+            </nav>
+        </div>
+
+        <div class="sidebar-footer">
+            Steuerung per Klick oder Pfeiltasten <span class="kbd-hint">↑</span> <span class="kbd-hint">↓</span><br>
+            Interaktives Single-Screen-Deck
+        </div>
+    </aside>
+
+    <!-- Main Viewport (100vh) -->
+    <main class="viewport">
+
+        <!-- SECTION 1: Relevanz & Kultur (Dark) -->
+        <section id="sec-1" class="slide active">
+            <div class="section-eyebrow">01 / Problemstellung & Definition</div>
+            <h2 class="section-title">Warum Daten alleine noch keine besseren Entscheidungen treffen</h2>
+            <p class="section-subtitle">
+                <strong>Data Literacy (Datenkompetenz)</strong> beschreibt die Fähigkeit, Daten kritisch zu erfassen, zu strukturieren, zu analysieren, zu hinterfragen und im Unternehmenskontext in fundierte Handlungen zu übersetzen.
+            </p>
+
+            <div class="hero-stat-row">
+                <div class="stat-box">
+                    <div class="stat-num">Tools ≠ Kultur</div>
+                    <div class="stat-label">Investitionen in BI-Dashboards und KI verpuffen, wenn Fachabteilungen Kennzahlen nicht kontextualisieren können.</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">HiPPO-Effekt</div>
+                    <div class="stat-label">Ohne Datenkompetenz dominiert die <em>Highest Paid Person’s Opinion</em> – Zahlen dienen nur noch zur nachträglichen Rechtfertigung.</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">Übersetzungslücke</div>
+                    <div class="stat-label">Zwischen Data-Science-Teams (Methodik) und Management (Geschäftsmodell) fehlt oft eine gemeinsame Sprache.</div>
+                </div>
+            </div>
+
+            <div class="quote-banner">
+                <strong>Kernthese für Hausarbeit & Praxis:</strong> Datenkompetenz ist keine reine IT- oder Statistik-Qualifikation, sondern eine unternehmensweite <em>kulturelle Schlüsselkompetenz</em> – vergleichbar mit dem Lesen und Schreiben im digitalen Zeitalter.
+            </div>
+        </section>
+
+        <!-- SECTION 2: Kompetenzen & Rollen (Light) -->
+        <section id="sec-2" class="slide">
+            <div class="section-eyebrow">02 / Kompetenzrahmen & Organisation</div>
+            <h2 class="section-title">Die vier Säulen der Data Literacy & Rollenprofile</h2>
+            <p class="section-subtitle">
+                Nicht jeder Mitarbeitende muss programmieren können – aber jede Rolle benötigt ein passgenaues Zusammenspiel aus methodischem Verständnis und kritischem Urteilsvermögen.
+            </p>
+
+            <div class="grid-4">
+                <div class="card">
+                    <span class="pillar-badge">Säule 1</span>
+                    <h3>Daten lesen</h3>
+                    <p>Tabellen, Visualisierungen und KPIs korrekt erfassen, Achsenskalierungen erkennen und Metriken richtig zuordnen.</p>
+                </div>
+                <div class="card">
+                    <span class="pillar-badge">Säule 2</span>
+                    <h3>Aufbereiten</h3>
+                    <p>Datenquellen bewerten, strukturieren, bereinigen und saubere Datensätze für nachvollziehbare Auswertungen formen.</p>
+                </div>
+                <div class="card">
+                    <span class="pillar-badge">Säule 3</span>
+                    <h3>Hinterfragen</h3>
+                    <p>Stichprobenverzerrungen (Bias), Ausreißer und Scheinkorrelationen erkennen, statt Zahlen blind zu vertrauen.</p>
+                </div>
+                <div class="card">
+                    <span class="pillar-badge">Säule 4</span>
+                    <h3>Kommunizieren</h3>
+                    <p>Erkenntnisse zielgruppengerecht aufbereiten (Data Storytelling) und in konkrete Geschäftsentscheidungen überführen.</p>
+                </div>
+            </div>
+
+            <div class="role-bar">
+                <div class="role-pill">
+                    <strong>Management & Führung</strong>
+                    <span>Datengestützte Zielbild-Steuerung, Unsicherheiten akzeptieren, Fehlkultur fördern.</span>
+                </div>
+                <div class="role-pill">
+                    <strong>Fachabteilungen (Domain)</strong>
+                    <span>Geschäftsfragen präzise formulieren, Self-Service-BI nutzen, Ergebnisse plausibilisieren.</span>
+                </div>
+                <div class="role-pill">
+                    <strong>Data & Analytics Teams</strong>
+                    <span>Modelle entwickeln, Datenqualität sichern, komplexe Methodik verständlich erklären.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Datenbasis & Governance (Dark) -->
+        <section id="sec-3" class="slide">
+            <div class="section-eyebrow">03 / Organisatorische Voraussetzungen</div>
+            <h2 class="section-title">Datenqualität, Governance & Ethik als Fundament</h2>
+            <p class="section-subtitle">
+                Selbst hochkompetente Mitarbeitende treffen Fehlentscheidungen, wenn die Datengrundlage fragmentiert, veraltet oder unklar definiert ist (<em>Garbage In, Garbage Out</em>).
+            </p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3>1. Data Governance & Ownership</h3>
+                    <ul>
+                        <li><strong>Klare Verantwortlichkeiten:</strong> Feste <em>Data Owner</em> und <em>Data Stewards</em> pro Fachbereich.</li>
+                        <li><strong>Single Source of Truth:</strong> Einheitliche Definitionen (z. B. was genau gilt als „aktiver Kunde“?).</li>
+                        <li><strong>Metadaten-Kataloge:</strong> Herkunft, Aktualität und Erhebungslogik transparent dokumentieren.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>2. Dimensionen der Datenqualität</h3>
+                    <ul>
+                        <li><strong>Vollständigkeit & Aktualität:</strong> Fehlende Werte und Latenzen systematisch überwachen.</li>
+                        <li><strong>Konsistenz:</strong> Silos zwischen CRM, ERP und Web-Analytics auflösen.</li>
+                        <li><strong>Validität:</strong> Automatisierte Plausibilitätsprüfungen bereits bei der Dateneingabe.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>3. Datenethik & Compliance</h3>
+                    <ul>
+                        <li><strong>DSGVO & Zweckbindung:</strong> Datensparsamkeit und rechtssichere Verarbeitung gewährleisten.</li>
+                        <li><strong>Algorithmische Fairness:</strong> Historische Diskriminierungen in Trainingsdaten aufdecken.</li>
+                        <li><strong>Transparenz:</strong> Nachvollziehbarkeit von automatisierten Entscheidungen (EU AI Act).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Interaktive Entscheidungs-Pipeline (Light) -->
+        <section id="sec-4" class="slide">
+            <div class="section-eyebrow">04 / Prozess der Erkenntnisgewinnung</div>
+            <h2 class="section-title">Vom Rohdatum zur fundierten Geschäftsentscheidung</h2>
+            <p class="section-subtitle">
+                Verfolge interaktiv, wie eine typische Unternehmensfrage durch alle Phasen läuft – und an welchen Stellen fehlende Datenkompetenz zu teuren Fehlinterpretationen führt.
+            </p>
+
+            <div class="pipeline-wrapper">
+                <!-- Visual Pipeline -->
+                <div class="pipeline-track" id="pipelineTrack">
+                    <div class="pipeline-line"></div>
+                    <div class="pipeline-packet" id="pipelinePacket"></div>
+
+                    <div class="pipe-node active" data-step="0">
+                        <div class="pipe-icon">1</div>
+                        <div class="pipe-title">Geschäftsfrage</div>
+                        <div class="pipe-sub">Hypothese & Ziel</div>
+                    </div>
+                    <div class="pipe-node" data-step="1">
+                        <div class="pipe-icon">2</div>
+                        <div class="pipe-title">Datenerhebung</div>
+                        <div class="pipe-sub">Quellen & Kontext</div>
+                    </div>
+                    <div class="pipe-node" data-step="2">
+                        <div class="pipe-icon">3</div>
+                        <div class="pipe-title">Bereinigung</div>
+                        <div class="pipe-sub">Qualität & Bias-Check</div>
+                    </div>
+                    <div class="pipe-node" data-step="3">
+                        <div class="pipe-icon">4</div>
+                        <div class="pipe-title">Analyse</div>
+                        <div class="pipe-sub">Muster & Statistik</div>
+                    </div>
+                    <div class="pipe-node" data-step="4">
+                        <div class="pipe-icon">5</div>
+                        <div class="pipe-title">Entscheidung</div>
+                        <div class="pipe-sub">Action & Monitoring</div>
+                    </div>
+                </div>
+
+                <!-- Monitor & Speed Control -->
+                <div class="pipeline-monitor">
+                    <div class="monitor-header">
+                        <div class="controls-group">
+                            <button class="btn-primary" id="pipeStartBtn">▶ Flow starten</button>
+                            <button class="btn-secondary" id="pipeNextBtn">Einzelschritt →</button>
+                            <button class="btn-secondary" id="pipeResetBtn">↺ Reset</button>
+                        </div>
+
+                        <div class="speed-control">
+                            <label for="pipeSpeed">Geschwindigkeit:</label>
+                            <input type="range" id="pipeSpeed" min="0.5" max="3" step="0.5" value="1">
+                            <span id="pipeSpeedLabel">1.0x</span>
+                        </div>
+                    </div>
+
+                    <div class="monitor-body">
+                        <div>
+                            <div class="monitor-step-title" id="monTitle">Schritt 1: Geschäftsfrage präzisieren</div>
+                            <div class="monitor-step-desc" id="monDesc">
+                                Statt „Wir brauchen mehr Daten“ formuliert das Team eine konkrete Frage: <em>„Warum sinkt die Wiederkaufrate bei Neukunden im zweiten Quartal um 12 %?“</em>
+                            </div>
+                        </div>
+                        <div class="monitor-pitfall" id="monPitfall">
+                            <strong>Typischer Fallstrick:</strong> Ungezieltes „Data Fishing“ ohne Hypothese führt dazu, dass zufällige Schwankungen als vermeintliche Ursache gedeutet werden.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: Zwei Interaktive Praxis-Demos (Dark) -->
+        <section id="sec-5" class="slide">
+            <div class="section-eyebrow">05 / Interaktive Praxis-Demos</div>
+            <h2 class="section-title">Zwei klassische Denkfehler im Unternehmensalltag</h2>
+            <p class="section-subtitle">
+                Teste live im Vortrag, wie leicht man ohne Datenkompetenz auf Scheinkorrelationen hereinfällt oder durch falsche Schwellenwerte operative Ressourcen verbrennt.
+            </p>
+
+            <div class="grid-2">
+                <!-- DEMO 1: Correlation vs Causation -->
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <h3>Demo A: Korrelation vs. Kausalität (Confounding)</h3>
+                        <p>Die Daten zeigen: Mehr Eisverkäufe korrelieren stark mit mehr Klimaanlagen-Reparaturen ($r = 0.91$). Sollte die Eis-Abteilung gedrosselt werden?</p>
+                    </div>
+
+                    <div class="demo-canvas-box">
+                        <svg id="corrSvg" viewBox="0 0 360 155" width="100%" height="150">
+                            <!-- Grid lines -->
+                            <line x1="35" y1="130" x2="340" y2="130" stroke="#334155" stroke-width="1.5"/>
+                            <line x1="35" y1="15" x2="35" y2="130" stroke="#334155" stroke-width="1.5"/>
+                            <text x="185" y="148" fill="#94a3b8" font-size="10" text-anchor="middle">Eis-Umsatz (Tsd. €) →</text>
+                            <text x="12" y="75" fill="#94a3b8" font-size="10" transform="rotate(-90 12 75)" text-anchor="middle">Service-Tickets →</text>
+
+                            <!-- Trendline -->
+                            <line id="corrTrend" x1="45" y1="120" x2="330" y2="25" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4 4"/>
+
+                            <!-- Data points container -->
+                            <g id="corrPoints"></g>
+                        </svg>
+                    </div>
+
+                    <div class="demo-controls">
+                        <button class="toggle-btn" id="toggleConfounderBtn">🔍 Drittvariable „Außentemperatur“ einblenden</button>
+                    </div>
+
+                    <div class="demo-insight" id="corrInsight">
+                        <strong>Rohsicht ohne Kontext:</strong> Scheinbar direkter linearer Zusammenhang. Ein datenunkundiges Management könnte hier falsche Kausalitäten ableiten.
+                    </div>
+                </div>
+
+                <!-- DEMO 2: Threshold / Decision Simulator -->
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <h3>Demo B: Schwellenwert-Steuerung (Churn-Prognose)</h3>
+                        <p>Ein KI-Modell bewertet das Kündigungsrisiko (0–100 %). Ab welchem Risiko-Score schickt der Vertrieb einen teuren 50-€-Gutschein?</p>
+                    </div>
+
+                    <div class="demo-canvas-box">
+                        <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:0.45rem;">
+                            <span>Interventions-Schwelle: <strong id="threshVal" style="color:#60a5fa;">50 %</strong></span>
+                            <span style="color:#94a3b8;">Basis: 100 Kunden (25 echte Kündiger)</span>
+                        </div>
+                        <input type="range" id="threshSlider" min="15" max="85" step="5" value="50" style="width:100%; accent-color:#3b82f6; cursor:pointer;">
+
+                        <div class="metric-mini-grid">
+                            <div class="metric-mini">
+                                <strong id="tpVal" style="color:#10b981;">19 / 25</strong>
+                                <span>Gerettete Kündiger</span>
+                            </div>
+                            <div class="metric-mini">
+                                <strong id="fpVal" style="color:#f59e0b;">22</strong>
+                                <span>Unnötige Gutscheine</span>
+                            </div>
+                            <div class="metric-mini">
+                                <strong id="roiVal" style="color:#60a5fa;">+1.750 €</strong>
+                                <span>Netto-Effekt</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="demo-insight" id="threshInsight">
+                        <strong>Kompetenz-Impuls:</strong> Ein Modell liefert nur Wahrscheinlichkeiten. Erst die betriebswirtschaftliche Abwägung von <em>False Positives</em> vs. <em>False Negatives</em> macht daraus eine gute Entscheidung.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: Nutzen, Grenzen & Quiz (Light) -->
+        <section id="sec-6" class="slide">
+            <div class="section-eyebrow">06 / Strategischer Mehrwert & Lerncheck</div>
+            <h2 class="section-title">Nutzen, Grenzen & Interaktiver Wissenscheck</h2>
+            <p class="section-subtitle">
+                Datenkompetenz beschleunigt Prozesse und senkt Fehlerrisiken – ersetzt aber weder strategische Weitsicht noch menschliche Verantwortung bei unvollständigen Informationen.
+            </p>
+
+            <div class="compact-usecases">
+                <div class="usecase-mini">
+                    <h4>Effizientere Ressourcenallokation</h4>
+                    <p>Budgets in Marketing, Einkauf und Produktion fließen dorthin, wo messbare Wirkung entsteht statt nach Bauchgefühl.</p>
+                </div>
+                <div class="usecase-mini">
+                    <h4>KI- & Automatisierungs-Readiness</h4>
+                    <p>Mitarbeitende erkennen Halluzinationen, Bias und Grenzen von KI-Systemen (<em>Human-in-the-Loop</em>).</p>
+                </div>
+                <div class="usecase-mini">
+                    <h4>Kritische Reflexion (Grenzen)</h4>
+                    <p>Nicht alles Messbare ist wichtig – und nicht alles Wichtige (z. B. Vertrauen, Kultur) ist sofort quantifizierbar.</p>
+                </div>
+            </div>
+
+            <!-- 2-Question Quiz -->
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <h3>Schnell-Check für das Publikum (2 Fragen)</h3>
+                    <button class="btn-secondary" id="resetQuizBtn" style="padding:0.35rem 0.75rem; font-size:0.78rem;">Quiz zurücksetzen</button>
+                </div>
+
+                <div class="quiz-grid">
+                    <!-- Question 1 -->
+                    <div class="quiz-q-box" id="quizQ1">
+                        <div class="quiz-q-title">1. Warum scheitern laut Praxis viele Business-Intelligence-Einführungen in Unternehmen?</div>
+                        <div class="quiz-options">
+                            <button class="quiz-opt" data-correct="false">Weil heutige Datenbanken zu langsam für tägliche Reports sind.</button>
+                            <button class="quiz-opt" data-correct="true">Weil Technik ohne begleitende Datenkultur, klare KPI-Definitionen und Schulung eingeführt wird.</button>
+                            <button class="quiz-opt" data-correct="false">Weil nur Data Scientists Dashboards öffnen dürfen.</button>
+                        </div>
+                        <div class="quiz-feedback" id="fbQ1"></div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="quiz-q-box" id="quizQ2">
+                        <div class="quiz-q-title">2. Was beschreibt den Kern unterschiedlicher Fehlertypen bei datengestützten Entscheidungen?</div>
+                        <div class="quiz-options">
+                            <button class="quiz-opt" data-correct="false">Daten sind immer objektiv und lassen genau eine richtige Handlung zu.</button>
+                            <button class="quiz-opt" data-correct="false">Eine hohe Korrelation beweist automatisch einen direkten Ursache-Wirkungs-Zusammenhang.</button>
+                            <button class="quiz-opt" data-correct="true">Wahrscheinlichkeitsmodelle erfordern eine bewusste Abwägung zwischen Fehlalarmen und verpassten Chancen.</button>
+                        </div>
+                        <div class="quiz-feedback" id="fbQ2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /* =========================================================
+           1. NAVIGATION & THEME SWITCHING (100vh SPA)
+           ========================================================= */
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const slides = document.querySelectorAll('.slide');
+        let currentIndex = 0;
+
+        function activateSlide(index) {
+            if (index < 0 || index >= slides.length) return;
+            currentIndex = index;
+
+            navButtons.forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+
+            const theme = navButtons[index].getAttribute('data-theme');
+            document.body.classList.remove('theme-dark', 'theme-light');
+            document.body.classList.add(`theme-${theme}`);
+        }
+
+        navButtons.forEach((btn, idx) => {
+            btn.addEventListener('click', () => activateSlide(idx));
+        });
+
+        // Keyboard navigation (Up/Down or Left/Right when not focusing inputs)
+        document.addEventListener('keydown', (e) => {
+            if (document.activeElement.tagName === 'INPUT') return;
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                activateSlide((currentIndex + 1) % slides.length);
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                activateSlide((currentIndex - 1 + slides.length) % slides.length);
+            }
+        });
+
+        /* =========================================================
+           2. SECTION 4: INTERACTIVE DECISION PIPELINE + SPEED SLIDER
+           ========================================================= */
+        const pipelineSteps = [
+            {
+                title: "Schritt 1: Geschäftsfrage präzisieren",
+                desc: "Statt „Wir brauchen mehr Daten“ formuliert das Team eine konkrete Frage: <em>„Warum sinkt die Wiederkaufrate bei Neukunden im zweiten Quartal um 12 %?“</em>",
+                pitfall: "<strong>Typischer Fallstrick:</strong> Ungezieltes „Data Fishing“ ohne Hypothese führt dazu, dass zufällige Schwankungen als vermeintliche Ursache gedeutet werden."
+            },
+            {
+                title: "Schritt 2: Relevante Datenquellen erschließen",
+                desc: "CRM-Bestelldaten, Retourenquoten und Support-Tickets werden zusammengeführt. Dabei wird geprüft, ob alle Kanäle (Web & App) erfasst sind.",
+                pitfall: "<strong>Typischer Fallstrick:</strong> <em>Selection Bias</em> – wenn nur Online-Kunden ausgewertet werden, fehlt ein wichtiger Teil der Realität."
+            },
+            {
+                title: "Schritt 3: Daten bereinigen & strukturieren",
+                desc: "Dubletten, Testbestellungen und fehlerhafte Zeitstempel werden entfernt. Kennzahlen wie „aktiver Kunde“ werden nach Governance-Standard vereinheitlicht.",
+                pitfall: "<strong>Typischer Fallstrick:</strong> Unbemerkte Systemumstellungen (z. B. neues Tracking-Tool im April) erzeugen künstliche Brüche in Zeitreihen."
+            },
+            {
+                title: "Schritt 4: Analyse & kritische Interpretation",
+                desc: "Kohortenanalysen zeigen: Nicht alle Neukunden springen ab, sondern primär Kunden mit Lieferzeiten über 5 Tagen.",
+                pitfall: "<strong>Typischer Fallstrick:</strong> Durchschnittswerte verschleiern Extremwerte (<em>Simpson-Paradoxon</em>). Ohne Segmentierung bleibt die Ursache unsichtbar."
+            },
+            {
+                title: "Schritt 5: Entscheidung & Wirkungskontrolle",
+                desc: "Logistik-SLAs werden angepasst und Kunden bei Verzögerungen proaktiv informiert. Nach 6 Wochen wird die Wiederkaufrate erneut gemessen.",
+                pitfall: "<strong>Typischer Fallstrick:</strong> „Set and Forget“ – Entscheidungen werden getroffen, aber ihre tatsächliche Wirkung im Alltag nie überprüft."
+            }
+        ];
+
+        const pipeNodes = document.querySelectorAll('.pipe-node');
+        const pipePacket = document.getElementById('pipelinePacket');
+        const pipeStartBtn = document.getElementById('pipeStartBtn');
+        const pipeNextBtn = document.getElementById('pipeNextBtn');
+        const pipeResetBtn = document.getElementById('pipeResetBtn');
+        const pipeSpeedSlider = document.getElementById('pipeSpeed');
+        const pipeSpeedLabel = document.getElementById('pipeSpeedLabel');
+
+        const monTitle = document.getElementById('monTitle');
+        const monDesc = document.getElementById('monDesc');
+        const monPitfall = document.getElementById('monPitfall');
+
+        let currentPipeStep = 0;
+        let pipeTimer = null;
+        let isPipeRunning = false;
+
+        function getSpeedMultiplier() {
+            return parseFloat(pipeSpeedSlider.value) || 1;
+        }
+
+        pipeSpeedSlider.addEventListener('input', () => {
+            pipeSpeedLabel.textContent = getSpeedMultiplier().toFixed(1) + 'x';
+        });
+
+        function renderPipeStep(stepIdx, animatePacket = true) {
+            currentPipeStep = stepIdx;
+
+            pipeNodes.forEach((node, idx) => {
+                node.classList.remove('active', 'done');
+                if (idx < stepIdx) node.classList.add('done');
+                if (idx === stepIdx) node.classList.add('active');
+            });
+
+            // Position packet along the 5 nodes (10%, 30%, 50%, 70%, 90%)
+            const targetLeft = 10 + stepIdx * 20;
+            const durationSec = (0.55 / getSpeedMultiplier()).toFixed(2);
+            pipePacket.style.opacity = '1';
+            pipePacket.style.transition = animatePacket ? `left ${durationSec}s ease-in-out` : 'none';
+            pipePacket.style.left = `${targetLeft}%`;
+
+            // Update monitor text
+            const data = pipelineSteps[stepIdx];
+            monTitle.textContent = data.title;
+            monDesc.innerHTML = data.desc;
+            monPitfall.innerHTML = data.pitfall;
+        }
+
+        function stopPipeAuto() {
+            isPipeRunning = false;
+            clearTimeout(pipeTimer);
+            pipeStartBtn.textContent = '▶ Flow starten';
+        }
+
+        function runPipeLoop() {
+            if (!isPipeRunning) return;
+            const delayMs = 2200 / getSpeedMultiplier();
+
+            pipeTimer = setTimeout(() => {
+                if (!isPipeRunning) return;
+                if (currentPipeStep < pipelineSteps.length - 1) {
+                    renderPipeStep(currentPipeStep + 1, true);
+                    runPipeLoop();
+                } else {
+                    stopPipeAuto();
+                }
+            }, delayMs);
+        }
+
+        pipeStartBtn.addEventListener('click', () => {
+            if (isPipeRunning) {
+                stopPipeAuto();
+                return;
+            }
+            if (currentPipeStep >= pipelineSteps.length - 1) {
+                renderPipeStep(0, false);
+            }
+            isPipeRunning = true;
+            pipeStartBtn.textContent = '⏸ Pausieren';
+            runPipeLoop();
+        });
+
+        pipeNextBtn.addEventListener('click', () => {
+            stopPipeAuto();
+            const next = (currentPipeStep + 1) % pipelineSteps.length;
+            renderPipeStep(next, true);
+        });
+
+        pipeResetBtn.addEventListener('click', () => {
+            stopPipeAuto();
+            renderPipeStep(0, false);
+        });
+
+        pipeNodes.forEach((node, idx) => {
+            node.addEventListener('click', () => {
+                stopPipeAuto();
+                renderPipeStep(idx, true);
+            });
+        });
+
+        // Initialize step 0
+        renderPipeStep(0, false);
+
+        /* =========================================================
+           3. SECTION 5: DEMO A (CORRELATION VS CAUSATION)
+           ========================================================= */
+        const corrData = [
+            { x: 65,  y: 115, temp: '12°C', hot: false },
+            { x: 90,  y: 108, temp: '15°C', hot: false },
+            { x: 115, y: 98,  temp: '17°C', hot: false },
+            { x: 145, y: 92,  temp: '19°C', hot: false },
+            { x: 185, y: 74,  temp: '24°C', hot: true },
+            { x: 225, y: 62,  temp: '27°C', hot: true },
+            { x: 260, y: 48,  temp: '30°C', hot: true },
+            { x: 295, y: 36,  temp: '33°C', hot: true },
+            { x: 320, y: 26,  temp: '35°C', hot: true }
+        ];
+
+        const corrPointsGroup = document.getElementById('corrPoints');
+        const toggleConfounderBtn = document.getElementById('toggleConfounderBtn');
+        const corrInsight = document.getElementById('corrInsight');
+        let showConfounder = false;
+
+        function renderCorrChart() {
+            corrPointsGroup.innerHTML = '';
+            corrData.forEach(pt => {
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', pt.x);
+                circle.setAttribute('cy', pt.y);
+                circle.setAttribute('r', showConfounder ? '6.5' : '5.5');
+
+                if (!showConfounder) {
+                    circle.setAttribute('fill', '#60a5fa');
+                } else {
+                    circle.setAttribute('fill', pt.hot ? '#f97316' : '#38bdf8');
+                }
+                corrPointsGroup.appendChild(circle);
+
+                if (showConfounder) {
+                    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    label.setAttribute('x', pt.x);
+                    label.setAttribute('y', pt.y - 10);
+                    label.setAttribute('fill', pt.hot ? '#fdba74' : '#bae6fd');
+                    label.setAttribute('font-size', '9.5');
+                    label.setAttribute('text-anchor', 'middle');
+                    label.textContent = pt.temp;
+                    corrPointsGroup.appendChild(label);
+                }
+            });
+        }
+
+        toggleConfounderBtn.addEventListener('click', () => {
+            showConfounder = !showConfounder;
+            toggleConfounderBtn.classList.toggle('active', showConfounder);
+            toggleConfounderBtn.textContent = showConfounder
+                ? '✓ Drittvariable „Außentemperatur“ aktiv'
+                : '🔍 Drittvariable „Außentemperatur“ einblenden';
+
+            corrInsight.innerHTML = showConfounder
+                ? '<strong>Aufgeklärt (Confounder):</strong> Hitze (orange) treibt <em>sowohl</em> den Eisverkauf <em>als auch</em> den Ausfall von Klimaanlagen. Zwischen beiden Variablen besteht keine Kausalität!'
+                : '<strong>Rohsicht ohne Kontext:</strong> Scheinbar direkter linearer Zusammenhang. Ein datenunkundiges Management könnte hier falsche Kausalitäten ableiten.';
+
+            renderCorrChart();
+        });
+
+        renderCorrChart();
+
+        /* =========================================================
+           4. SECTION 5: DEMO B (THRESHOLD / BIAS SIMULATOR)
+           ========================================================= */
+        const threshSlider = document.getElementById('threshSlider');
+        const threshVal = document.getElementById('threshVal');
+        const tpVal = document.getElementById('tpVal');
+        const fpVal = document.getElementById('fpVal');
+        const roiVal = document.getElementById('roiVal');
+        const threshInsight = document.getElementById('threshInsight');
+
+        function updateThresholdDemo() {
+            const t = parseInt(threshSlider.value, 10);
+            threshVal.textContent = `${t} %`;
+
+            // Realistic trade-off simulation (out of 25 churners, 75 loyal customers)
+            // Lower threshold catches more churners (high TP) but triggers many false alarms (high FP)
+            const ratio = (85 - t) / 70; // 1.0 at t=15, 0.0 at t=85
+            const truePositives = Math.max(4, Math.min(25, Math.round(5 + ratio * 19)));
+            const falsePositives = Math.max(1, Math.min(60, Math.round(2 + Math.pow(ratio, 1.75) * 48)));
+
+            // Assume saving a churner brings 200€ CLV, coupon costs 50€ for everyone contacted
+            const totalContacted = truePositives + falsePositives;
+            const netValue = (truePositives * 200) - (totalContacted * 50);
+
+            tpVal.textContent = `${truePositives} / 25`;
+            fpVal.textContent = `${falsePositives}`;
+            roiVal.textContent = `${netValue >= 0 ? '+' : ''}${netValue.toLocaleString('de-DE')} €`;
+            roiVal.style.color = netValue >= 0 ? '#10b981' : '#ef4444';
+
+            if (t <= 30) {
+                threshInsight.innerHTML = '<strong>Zu niedrige Schwelle (Gießkanne):</strong> Fast alle Kündiger werden erwischt, aber extrem viele treue Kunden erhalten unnötig Rabatte – der Gewinn sinkt.';
+            } else if (t >= 70) {
+                threshInsight.innerHTML = '<strong>Zu hohe Schwelle (zu konservativ):</strong> Kaum Streuverluste, aber viele abwanderungswillige Kunden fallen durch das Raster.';
+            } else {
+                threshInsight.innerHTML = '<strong>Ausbalancierter Bereich:</strong> Fachbereich und Data Science definieren gemeinsam den wirtschaftlich optimalen Entscheidungspunkt.';
+            }
+        }
+
+        threshSlider.addEventListener('input', updateThresholdDemo);
+        updateThresholdDemo();
+
+        /* =========================================================
+           5. SECTION 6: INTERACTIVE 2-QUESTION QUIZ
+           ========================================================= */
+        function setupQuizQuestion(boxId, feedbackId, explanationCorrect, explanationWrong) {
+            const box = document.getElementById(boxId);
+            const fb = document.getElementById(feedbackId);
+            const buttons = box.querySelectorAll('.quiz-opt');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const isCorrect = btn.getAttribute('data-correct') === 'true';
+
+                    buttons.forEach(b => {
+                        b.disabled = true;
+                        if (b.getAttribute('data-correct') === 'true') {
+                            b.classList.add('correct');
+                        }
+                    });
+
+                    if (isCorrect) {
+                        fb.style.color = '#15803d';
+                        fb.textContent = '✓ Richtig! ' + explanationCorrect;
+                    } else {
+                        btn.classList.add('wrong');
+                        fb.style.color = '#b91c1c';
+                        fb.textContent = '✕ Nicht ganz. ' + explanationWrong;
+                    }
+                });
+            });
+        }
+
+        setupQuizQuestion(
+            'quizQ1',
+            'fbQ1',
+            'Ohne gemeinsame KPI-Definitionen und Befähigung der Fachbereiche bleiben selbst teure BI-Tools ungenutzt.',
+            'Technik ist selten der Engpass – entscheidend sind Datenkultur, einheitliche Definitionen und Kompetenzaufbau.'
+        );
+
+        setupQuizQuestion(
+            'quizQ2',
+            'fbQ2',
+            'Daten liefern Wahrscheinlichkeiten; erst die unternehmerische Abwägung von Kosten und Nutzen führt zu guten Entscheidungen.',
+            'Korrelation ist keine Kausalität, und Modelle liefern Wahrscheinlichkeiten statt absoluter Gewissheiten.'
+        );
+
+        document.getElementById('resetQuizBtn').addEventListener('click', () => {
+            document.querySelectorAll('.quiz-opt').forEach(btn => {
+                btn.disabled = false;
+                btn.classList.remove('correct', 'wrong');
+            });
+            document.getElementById('fbQ1').textContent = '';
+            document.getElementById('fbQ2').textContent = '';
+        });
+    </script>
+</body>
+</html>

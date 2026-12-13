@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Präsentation zu Datenkompetenz, u-web Schulungen, Auswertung und kritischer Reflexion – Themenbereiche einzeln umschaltbar mit 10-Minuten-Timer für GitHub Pages." />
-  <title>Datenkompetenz & u-web – Themenbereiche (Max. 10 Min.)</title>
+  <title>Datenkompetenz &amp; u-web – Themenbereiche (Max. 10 Min.)</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -15,8 +15,6 @@
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
       --accent-soft: #eff6ff;
-      --success: #0f766e;
-      --success-soft: #ccfbf1;
       --warn: #b45309;
       --warn-soft: #fef3c7;
       --danger: #b91c1c;
@@ -42,7 +40,6 @@
       flex-direction: column;
     }
 
-    /* Klarer Kopf- und Navigationsbereich wie am Anfang */
     header {
       background-color: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -97,7 +94,6 @@
       font-weight: 600;
     }
 
-    /* Hauptbereich */
     main {
       flex: 1;
       max-width: 980px;
@@ -202,7 +198,6 @@
       margin-bottom: 0.35rem;
     }
 
-    /* Themenbereiche in den Datenseiten */
     .topic-switcher {
       display: flex;
       flex-wrap: wrap;
@@ -308,7 +303,6 @@
       color: var(--text);
     }
 
-    /* Buttons & Vortragshilfen */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -355,7 +349,6 @@
       margin-top: 1.25rem;
     }
 
-    /* Footer mit 10-Minuten-Timer */
     footer {
       max-width: 980px;
       width: 100%;
@@ -421,4 +414,91 @@
         <button class="nav-btn" data-page="1" type="button">2. Funktionsweise</button>
         <button class="nav-btn" data-page="2" type="button">3. u-web &amp; Themen</button>
         <button class="nav-btn" data-page="3" type="button">4. Hausarbeit-Aufbau</button>
-        <button class="
+        <button class="nav-btn" data-page="4" type="button">5. Themen-Daten</button>
+        <button class="nav-btn" data-page="5" type="button">6. Auswertung</button>
+        <button class="nav-btn" data-page="6" type="button">7. Kritisch</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-view active" id="page-0">
+      <div class="card">
+        <div class="page-top">
+          <span class="page-label">Seite 1 von 7 · Ausgangssituation</span>
+          <span class="time-badge">~1,5 Min.</span>
+        </div>
+        <h1>Ausgangssituation</h1>
+        <p class="lead">
+          Warum Datenkompetenz im Studium und in der Praxis entscheidend ist – und welchen Ausgangspunkt meine Arbeit einnimmt.
+        </p>
+
+        <div class="grid-2">
+          <div class="sub-box">
+            <h2>Ausgangspunkt der Arbeit</h2>
+            <ul>
+              <li>Daten stehen heute überall zur Verfügung, führen aber ohne Einordnung oft zu Fehlschlüssen.</li>
+              <li>Verbindung zwischen theoretischer Datenkompetenz und praktischen Schulungsangeboten.</li>
+              <li>Freier Vortrag im Rahmen von maximal 10 Minuten.</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h2>Typische Hürden</h2>
+            <ul>
+              <li>Rohdaten werden ohne Prüfung der Quelle oder Vollständigkeit genutzt.</li>
+              <li>Kennzahlen werden aus dem Zusammenhang gerissen.</li>
+              <li>Werkzeugbedienung wird mit echter Urteilskraft verwechselt.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="page-footer-nav">
+          <div></div>
+          <button class="btn btn-primary" data-go="1" type="button">Weiter zu Seite 2 →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-view" id="page-1">
+      <div class="card">
+        <div class="page-top">
+          <span class="page-label">Seite 2 von 7 · Datenkompetenz</span>
+          <span class="time-badge">~1,5 Min.</span>
+        </div>
+        <h1>Wie Datenkompetenz funktioniert</h1>
+        <p class="lead">
+          Datenkompetenz ist ein fortlaufender Prozess aus Fragestellung, Prüfung, Analyse, Darstellung und verantwortungsvollem Handeln.
+        </p>
+
+        <div class="grid-2">
+          <div class="sub-box">
+            <h2>1. Ziel &amp; Datenqualität prüfen</h2>
+            <ul>
+              <li>Fragestellung präzisieren und passende Datenquellen auswählen.</li>
+              <li>Vollständigkeit, Aktualität, Struktur und Verzerrungen (Bias) hinterfragen.</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h2>2. Auswerten &amp; einordnen</h2>
+            <ul>
+              <li>Muster und Kennzahlen sachgerecht berechnen und visualisieren.</li>
+              <li>Zwischen Zusammenhang (Korrelation) und Ursache (Kausalität) sauber trennen.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="page-footer-nav">
+          <button class="btn" data-go="0" type="button">← Zurück</button>
+          <button class="btn btn-primary" data-go="2" type="button">Weiter zu Seite 3 →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-view" id="page-2">
+      <div class="card">
+        <div class="page-top">
+          <span class="page-label">Seite 3 von 7 · u-web &amp; Themen</span>
+          <span class="time-badge">~1,5 Min.</span>
+        </div>
+        <h1>u-web Schulungen &amp; Themen der Arbeit</h1>
+        <p class
